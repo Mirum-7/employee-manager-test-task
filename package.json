@@ -1,0 +1,8 @@
+{
+  "name": "employee-manager",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

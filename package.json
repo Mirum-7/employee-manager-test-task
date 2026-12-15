@@ -3,6 +3,8 @@
   "private": true,
   "workspaces": ["frontend", "backend"],
   "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
     "lint": "oxlint frontend backend --no-error-on-unmatched-pattern"
   },
   "devDependencies": {

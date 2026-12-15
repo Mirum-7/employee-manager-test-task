@@ -4,6 +4,7 @@ node_modules/
 
 # Build output and TypeScript cache
 dist/
+backend/src/generated/prisma/
 build/
 *.tsbuildinfo
 

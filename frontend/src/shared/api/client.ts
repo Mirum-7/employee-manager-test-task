@@ -16,7 +16,7 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
-export function onUnauthorized(logout: () => void) {
+export function onUnauthorized(logout: () => undefined) {
   const id = apiClient.interceptors.response.use(undefined, (error: unknown) => {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       const token = getToken();

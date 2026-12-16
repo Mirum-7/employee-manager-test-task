@@ -1,0 +1,50 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 16px 24px;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  padding-block: 12px;
+  background: #eff6ff;
+  color: #475569;
+  font-size: 14px;
+}
+
+.table th:first-child {
+  width: 40%;
+}
+
+.table th:last-child {
+  width: 24%;
+}
+
+.table td:first-child {
+  font-weight: 600;
+}
+
+.table tbody tr + tr {
+  border-top: 1px solid #e2e8f0;
+}
+
+.department {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 12px;
+  background: #eff6ff;
+  color: var(--color-primary-hover);
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}

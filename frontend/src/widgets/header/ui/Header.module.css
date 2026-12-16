@@ -1,0 +1,71 @@
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.container,
+.brand,
+.logout {
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  width: min(1120px, 100% - 32px);
+  margin: auto;
+  min-height: 68px;
+  gap: 24px;
+}
+
+.brand {
+  gap: 10px;
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.email {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.logout {
+  gap: 6px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout:hover {
+  color: var(--color-primary-hover);
+}
+
+@media (max-width: 640px) {
+  .container {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 8px 0;
+  }
+
+  .brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .brand svg {
+    width: 28px;
+  }
+
+  .email {
+    order: 1;
+    width: 100%;
+    font-size: 14px;
+  }
+}

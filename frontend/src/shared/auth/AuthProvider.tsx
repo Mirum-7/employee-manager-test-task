@@ -14,20 +14,21 @@ export const AuthProvider: FC<PropsWithChildren> = ({ children }) => {
   const queryClient = useQueryClient();
 
   const updateUser = useCallback((user: User | null) => {
-    void queryClient.cancelQueries({ queryKey: currentUserQueryKey, exact: true });
+    queryClient.cancelQueries({ queryKey: currentUserQueryKey, exact: true });
     queryClient.setQueryData<User | null>(currentUserQueryKey, user);
   }, [queryClient]);
 
-  const logout = useCallback(() => {
+  const logout = useCallback((): undefined => {
     removeToken();
+    queryClient.removeQueries({ predicate: (query) => query.meta?.requiresAuth === true });
     updateUser(null);
-  }, [updateUser]);
+  }, [queryClient, updateUser]);
 
   useEffect(() => onUnauthorized(logout), [logout]);
 
   const { data: user = null, isLoading, isError, refetch } = useCurrentUserQuery();
 
-  function setSession(session: AuthResponse) {
+  function setSession(session: AuthResponse): undefined {
     setToken(session.token);
     updateUser(session.user);
   }
@@ -36,7 +37,7 @@ export const AuthProvider: FC<PropsWithChildren> = ({ children }) => {
     return (
       <div role="alert">
         <p>Не удалось проверить авторизацию.</p>
-        <button type="button" onClick={() => void refetch()}>
+        <button type="button" onClick={() => refetch()}>
           Повторить
         </button>
       </div>

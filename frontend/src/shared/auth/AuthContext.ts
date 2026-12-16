@@ -5,8 +5,8 @@ interface AuthContextValue {
   isAuth: boolean;
   isLoading: boolean;
   user: User | null;
-  setSession: (session: AuthResponse) => void;
-  logout: () => void;
+  setSession: (session: AuthResponse) => undefined;
+  logout: () => undefined;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);

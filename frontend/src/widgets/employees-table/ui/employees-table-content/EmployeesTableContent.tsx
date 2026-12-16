@@ -1,7 +1,7 @@
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import type { FC } from "react";
-import type { Employee } from "../api";
-import styles from "./EmployeesTable.module.css";
+import type { Employee } from "@/entities/employee";
+import styles from "./EmployeesTableContent.module.css";
 
 const column = createColumnHelper<Employee>();
 
@@ -11,17 +11,17 @@ const columns = [
     { id: "fullName", header: "ФИО" },
   ),
   column.accessor("position", { header: "Должность" }),
-  column.accessor("department", {
+  column.accessor("department.name", {
     header: "Отдел",
     cell: ({ getValue }) => <span className={styles.department}>{getValue()}</span>,
   }),
 ];
 
-interface EmployeesTableProps {
+interface EmployeesTableContentProps {
   employees: Employee[];
 }
 
-export const EmployeesTable: FC<EmployeesTableProps> = ({ employees }) => {
+export const EmployeesTableContent: FC<EmployeesTableContentProps> = ({ employees }) => {
   const table = useReactTable({
     data: employees,
     columns,

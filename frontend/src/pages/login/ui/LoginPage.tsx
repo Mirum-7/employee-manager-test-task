@@ -1,8 +1,8 @@
 import type { FC } from "react";
 import { Link } from "react-router";
-import { AuthLayout } from "@/shared/auth";
+import { AuthForm, AuthField } from "@/shared/auth";
 import { routes } from "@/shared/config";
-import { Button, Input, PasswordInput } from "@/shared/ui";
+import { CenteredLayout, Input, PasswordInput } from "@/shared/ui";
 import { useLoginForm } from "../model";
 import styles from "./LoginPage.module.css";
 
@@ -10,11 +10,17 @@ export const LoginPage: FC = () => {
   const { register, errors, onSubmit, isPending } = useLoginForm();
 
   return (
-    <AuthLayout>
+    <CenteredLayout>
       <h1>Вход в аккаунт</h1>
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
-        <div>
-          <label htmlFor="email">Email</label>
+      <AuthForm
+        className={styles.form}
+        onSubmit={onSubmit}
+        isPending={isPending}
+        submitLabel={isPending ? "Входим…" : "Войти"}
+        error={errors.root?.server?.message}
+        footer={<>Нет аккаунта? <Link to={routes.register}>Зарегистрироваться</Link></>}
+      >
+        <AuthField id="email" label="Email" error={errors.email?.message}>
           <Input
             id="email"
             type="email"
@@ -26,13 +32,9 @@ export const LoginPage: FC = () => {
             aria-describedby={errors.email ? "email-error" : undefined}
             {...register("email")}
           />
-          {errors.email && (
-            <span id="email-error" role="alert">{errors.email.message}</span>
-          )}
-        </div>
+        </AuthField>
 
-        <div>
-          <label htmlFor="password">Пароль</label>
+        <AuthField id="password" label="Пароль" error={errors.password?.message}>
           <PasswordInput
             id="password"
             autoComplete="current-password"
@@ -42,21 +44,8 @@ export const LoginPage: FC = () => {
             aria-describedby={errors.password ? "password-error" : undefined}
             {...register("password")}
           />
-          {errors.password && (
-            <span id="password-error" role="alert">{errors.password.message}</span>
-          )}
-        </div>
-
-        {errors.root?.server && <p role="alert">{errors.root.server.message}</p>}
-
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Входим…" : "Войти"}
-        </Button>
-      </form>
-
-      <footer>
-        Нет аккаунта? <Link to={routes.register}>Зарегистрироваться</Link>
-      </footer>
-    </AuthLayout>
+        </AuthField>
+      </AuthForm>
+    </CenteredLayout>
   );
 };

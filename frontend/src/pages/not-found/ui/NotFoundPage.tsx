@@ -1,11 +1,11 @@
 import type { FC } from "react";
 import { Link } from "react-router";
-import { AuthLayout } from "@/shared/auth";
+import { CenteredLayout } from "@/shared/ui";
 import { routes } from "@/shared/config";
 import styles from "./NotFoundPage.module.css";
 
 export const NotFoundPage: FC = () => (
-  <AuthLayout>
+  <CenteredLayout>
     <h1>
       <span className={styles.code}>404</span>
       Страница не найдена
@@ -16,5 +16,5 @@ export const NotFoundPage: FC = () => (
     <Link className={styles.homeLink} to={routes.root}>
       Вернуться на главную
     </Link>
-  </AuthLayout>
+  </CenteredLayout>
 );

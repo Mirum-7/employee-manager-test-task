@@ -30,37 +30,6 @@
   line-height: 1.25;
 }
 
-.card form {
-  display: grid;
-  font-size: 14px;
-}
-
-.card form > div {
-  display: grid;
-  gap: 6px;
-}
-
-.card label {
-  font-weight: 600;
-}
-
-.card [role="alert"] {
-  color: var(--color-error);
-  font-size: 14px;
-}
-
-.card form > button {
-  margin-top: 4px;
-  font-size: 16px;
-}
-
-.card footer {
-  margin-top: 24px;
-  text-align: center;
-  color: var(--color-muted);
-  font-size: 14px;
-}
-
 @media (max-width: 460px) {
   .card {
     padding: 24px 20px;

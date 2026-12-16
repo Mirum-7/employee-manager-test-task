@@ -1,9 +1,9 @@
 import type { FC, PropsWithChildren } from "react";
 import { Logo } from "@/shared/assets/icons";
-import { Card } from "@/shared/ui";
-import styles from "./AuthLayout.module.css";
+import { Card } from "../card";
+import styles from "./CenteredLayout.module.css";
 
-export const AuthLayout: FC<PropsWithChildren> = ({ children }) => (
+export const CenteredLayout: FC<PropsWithChildren> = ({ children }) => (
   <main className={styles.page}>
     <Card className={styles.card}>
       <div className={styles.brand}>

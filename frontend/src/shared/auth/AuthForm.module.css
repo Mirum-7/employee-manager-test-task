@@ -1,0 +1,30 @@
+.form {
+  display: grid;
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+.submit {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 14px;
+}

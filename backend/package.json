@@ -5,6 +5,7 @@
   "scripts": {
     "postinstall": "npm run prisma:generate",
     "prisma:generate": "prisma generate",
+    "db:setup": "tsx prisma/prepare-database.ts && prisma migrate deploy && prisma db seed",
     "seed": "prisma db seed",
     "dev": "tsx watch src/main.ts",
     "build": "tsc && tsc-alias --resolve-full-paths",

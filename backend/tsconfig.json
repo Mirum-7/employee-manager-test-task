@@ -1,11 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": ["node"],
     "strict": true,
     "verbatimModuleSyntax": true,
     "rootDir": "src",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "outDir": "dist",
     "noEmitOnError": true
   },

@@ -15,11 +15,20 @@ model User {
   createdAt    DateTime @default(now())
 }
 
+model Department {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  employees Employee[]
+}
+
 model Employee {
-  id         Int     @id @default(autoincrement())
-  lastName   String
-  firstName  String
-  patronymic String?
-  position   String
-  department String
+  id           Int        @id @default(autoincrement())
+  lastName     String
+  firstName    String
+  patronymic   String?
+  position     String
+  departmentId Int
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+
+  @@index([departmentId])
 }

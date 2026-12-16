@@ -1,5 +1,4 @@
 import type { Request, Response } from "express";
-import * as employeeModel from "@/models/employee.model";
 import { createEmployeeSchema, employeeFiltersSchema } from "@/schemas/employee.schema";
 import * as employeeService from "@/services/employee.service";
 
@@ -21,6 +20,11 @@ export async function createEmployee(request: Request, response: Response) {
     return response.status(400).json({ message: result.error.issues[0].message });
   }
 
-  const employee = await employeeModel.createEmployee(result.data);
+  const employee = await employeeService.createEmployee(result.data);
+
+  if (!employee) {
+    return response.status(404).json({ message: "Отдел не найден" });
+  }
+
   return response.status(201).json({ employee });
 }

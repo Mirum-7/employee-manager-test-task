@@ -1,7 +1,5 @@
 import { prisma } from "@/database/prisma";
 
-const demoDepartments = ["Разработка", "Продажи", "Бухгалтерия", "Маркетинг", "Отдел кадров"];
-
 const demoEmployees = [
   {
     lastName: "Соколова",
@@ -39,6 +37,8 @@ const demoEmployees = [
     department: "Отдел кадров",
   },
 ];
+
+const demoDepartments = new Set(demoEmployees.map(({ department }) => department));
 
 try {
   await prisma.$transaction(async (transaction) => {

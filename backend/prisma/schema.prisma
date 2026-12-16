@@ -14,3 +14,12 @@ model User {
   passwordHash String
   createdAt    DateTime @default(now())
 }
+
+model Employee {
+  id         Int     @id @default(autoincrement())
+  lastName   String
+  firstName  String
+  patronymic String?
+  position   String
+  department String
+}

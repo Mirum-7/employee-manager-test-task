@@ -1,11 +1,16 @@
 import type { PropsWithChildren } from "react";
 import { Navigate } from "react-router";
+import { useAuth } from "@/shared/auth";
 import { routes } from "@/shared/config";
 
 export function Private({ children }: PropsWithChildren) {
-  const isAuthenticated = false;
+  const { isAuth, isLoading } = useAuth();
 
-  if (!isAuthenticated) {
+  if (isLoading) {
+    return null;
+  }
+
+  if (!isAuth) {
     return <Navigate to={routes.login} replace />;
   }
 

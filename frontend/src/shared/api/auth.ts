@@ -1,5 +1,4 @@
-import axios from "axios";
-import { apiClient } from "./client";
+import { privateApiClient, publicApiClient } from "./client";
 
 export interface User {
   id: number;
@@ -17,16 +16,16 @@ interface Credentials {
 }
 
 export async function login(credentials: Credentials) {
-  const { data } = await axios.post<AuthResponse>("/api/auth/login", credentials);
+  const { data } = await publicApiClient.post<AuthResponse>("/auth/login", credentials);
   return data;
 }
 
 export async function register(credentials: Credentials) {
-  const { data } = await axios.post<AuthResponse>("/api/auth/register", credentials);
+  const { data } = await publicApiClient.post<AuthResponse>("/auth/register", credentials);
   return data;
 }
 
 export async function getMe() {
-  const { data } = await apiClient.get<{ user: User }>("/auth/me");
+  const { data } = await privateApiClient.get<{ user: User }>("/auth/me");
   return data.user;
 }

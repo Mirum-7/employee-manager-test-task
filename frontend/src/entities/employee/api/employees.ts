@@ -1,8 +1,8 @@
-import { apiClient } from "@/shared/api";
+import { privateApiClient } from "@/shared/api";
 import type { CreateEmployeeInput, Employee, EmployeeFilters } from "../model";
 
 export async function getEmployees(filters: EmployeeFilters, signal: AbortSignal) {
-  const { data } = await apiClient.get<{ employees: Employee[] }>("/employees", {
+  const { data } = await privateApiClient.get<{ employees: Employee[] }>("/employees", {
     params: filters,
     signal,
   });
@@ -11,6 +11,6 @@ export async function getEmployees(filters: EmployeeFilters, signal: AbortSignal
 }
 
 export async function createEmployee(input: CreateEmployeeInput) {
-  const { data } = await apiClient.post<{ employee: Employee }>("/employees", input);
+  const { data } = await privateApiClient.post<{ employee: Employee }>("/employees", input);
   return data.employee;
 }

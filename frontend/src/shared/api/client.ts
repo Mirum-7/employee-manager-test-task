@@ -1,12 +1,15 @@
 import axios from "axios";
 import { getToken } from "./token";
 
-export const apiClient = axios.create({
+const clientConfig = {
   baseURL: "/api",
   allowAbsoluteUrls: false,
-});
+};
 
-apiClient.interceptors.request.use((config) => {
+export const publicApiClient = axios.create(clientConfig);
+export const privateApiClient = axios.create(clientConfig);
+
+privateApiClient.interceptors.request.use((config) => {
   const token = getToken();
 
   if (token) {
@@ -17,7 +20,7 @@ apiClient.interceptors.request.use((config) => {
 });
 
 export function onUnauthorized(logout: () => undefined) {
-  const id = apiClient.interceptors.response.use(undefined, (error: unknown) => {
+  const id = privateApiClient.interceptors.response.use(undefined, (error: unknown) => {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       const token = getToken();
 
@@ -29,5 +32,5 @@ export function onUnauthorized(logout: () => undefined) {
     return Promise.reject(error);
   });
 
-  return () => apiClient.interceptors.response.eject(id);
+  return () => privateApiClient.interceptors.response.eject(id);
 }

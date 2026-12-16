@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, type PropsWithChildren } from "react";
+import { useCallback, useEffect, type FC, type PropsWithChildren } from "react";
 import {
   onUnauthorized,
   removeToken,
@@ -10,7 +10,7 @@ import {
 import { AuthContext } from "./AuthContext";
 import { currentUserQueryKey, useCurrentUserQuery } from "./queries";
 
-export function AuthProvider({ children }: PropsWithChildren) {
+export const AuthProvider: FC<PropsWithChildren> = ({ children }) => {
   const queryClient = useQueryClient();
 
   const updateUser = useCallback((user: User | null) => {
@@ -50,4 +50,4 @@ export function AuthProvider({ children }: PropsWithChildren) {
       {children}
     </AuthContext.Provider>
   );
-}
+};

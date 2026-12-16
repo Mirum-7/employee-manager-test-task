@@ -1,12 +1,14 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import type { FC } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router";
 import { EmployeesPage } from "@/pages/employees";
 import { LoginPage } from "@/pages/login";
 import { NotFoundPage } from "@/pages/not-found";
 import { RegisterPage } from "@/pages/register";
 import { routes } from "@/shared/config";
+import { Guest } from "./Guest";
 import { Private } from "./Private";
 
-export function AppRouter() {
+export const AppRouter: FC = () => {
   return (
     <BrowserRouter>
       <Routes>
@@ -14,8 +16,16 @@ export function AppRouter() {
           path={routes.root}
           element={<Navigate to={routes.employees} replace />}
         />
-        <Route path={routes.login} element={<LoginPage />} />
-        <Route path={routes.register} element={<RegisterPage />} />
+        <Route
+          element={
+            <Guest>
+              <Outlet />
+            </Guest>
+          }
+        >
+          <Route path={routes.login} element={<LoginPage />} />
+          <Route path={routes.register} element={<RegisterPage />} />
+        </Route>
         <Route
           path={routes.employees}
           element={
@@ -28,4 +38,4 @@ export function AppRouter() {
       </Routes>
     </BrowserRouter>
   );
-}
+};

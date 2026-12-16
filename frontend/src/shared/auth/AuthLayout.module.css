@@ -1,0 +1,72 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px 16px;
+}
+
+.card {
+  width: min(100%, 420px);
+  min-width: 0;
+  padding: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-primary);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.card h1 {
+  margin: 20px 0 26px;
+  text-align: center;
+  font-size: 26px;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.card form {
+  display: grid;
+  font-size: 14px;
+}
+
+.card form > div {
+  display: grid;
+  gap: 6px;
+}
+
+.card label {
+  font-weight: 600;
+}
+
+.card [role="alert"] {
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+.card form > button {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.card footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 460px) {
+  .card {
+    padding: 24px 20px;
+  }
+
+  .card h1 {
+    font-size: 23px;
+  }
+}

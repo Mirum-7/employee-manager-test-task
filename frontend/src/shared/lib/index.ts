@@ -1,0 +1,1 @@
+export { emailSchema } from "./validation";

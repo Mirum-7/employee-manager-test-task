@@ -1,23 +1,20 @@
-import { lazy, Suspense, type FC } from "react";
+import type { FC } from "react";
 import { DepartmentFilter } from "@/features/department-filter";
 import { EmployeeNameFilter } from "@/features/employee-name-filter";
 import { Button, Card } from "@/shared/ui";
-import { useEmployeesTable } from "../../model";
+import { useEmployeeFilters, useEmployeesTable } from "../../model";
+import { EmployeesTableContent } from "../employees-table-content";
 import styles from "./EmployeesTable.module.css";
 
-const EmployeesTableContent = lazy(async () => {
-  const { EmployeesTableContent } = await import("../employees-table-content");
-  return { default: EmployeesTableContent };
-});
-
 export const EmployeesTable: FC = () => {
-  const table = useEmployeesTable();
+  const filters = useEmployeeFilters();
+  const table = useEmployeesTable(filters.params);
 
   return (
     <Card className={styles.card}>
       <div className={styles.filters}>
-        <EmployeeNameFilter value={table.input} onChange={table.setInput} />
-        <DepartmentFilter value={table.departmentId} onChange={table.setDepartmentId} />
+        <EmployeeNameFilter value={filters.input} onChange={filters.setInput} />
+        <DepartmentFilter value={filters.departmentId} onChange={filters.setDepartmentId} />
       </div>
 
       {table.isPaused && (
@@ -46,16 +43,14 @@ export const EmployeesTable: FC = () => {
         )}
         {table.isEmpty && (
           <div className={styles.message} role="status">
-            {table.hasFilters ? "Сотрудники не найдены" : "Сотрудников пока нет"}
-            {table.hasFilters && (
-              <Button type="button" onClick={table.resetFilters}>Сбросить фильтры</Button>
+            {filters.hasFilters ? "Сотрудники не найдены" : "Сотрудников пока нет"}
+            {filters.hasFilters && (
+              <Button type="button" onClick={filters.resetFilters}>Сбросить фильтры</Button>
             )}
           </div>
         )}
         {table.employees && table.employees.length > 0 && (
-          <Suspense fallback={<p className={styles.message} role="status">Загрузка таблицы…</p>}>
-            <EmployeesTableContent employees={table.employees} />
-          </Suspense>
+          <EmployeesTableContent employees={table.employees} />
         )}
       </div>
     </Card>

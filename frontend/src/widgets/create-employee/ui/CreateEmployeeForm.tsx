@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Controller } from "react-hook-form";
 import { DepartmentSelect } from "@/entities/department";
+import { UserPlusIcon } from "@/shared/assets/icons";
 import { Button, Card, Input } from "@/shared/ui";
 import { useCreateEmployeeForm } from "../model";
 import styles from "./CreateEmployeeForm.module.css";
@@ -18,11 +19,7 @@ export const CreateEmployeeForm: FC = () => {
   return (
     <Card className={styles.card}>
       <h2 className={styles.title}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-          <circle cx="9" cy="7" r="4" />
-          <path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M19 8v6m-3-3h6" />
-        </svg>
+        <UserPlusIcon aria-hidden="true" />
         Новый сотрудник
       </h2>
       <form className={styles.form} onSubmit={onSubmit} onChange={isSuccess ? resetMutation : undefined} noValidate>

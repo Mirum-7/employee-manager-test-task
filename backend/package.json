@@ -5,9 +5,10 @@
   "scripts": {
     "postinstall": "npm run prisma:generate",
     "prisma:generate": "prisma generate",
+    "seed": "prisma db seed",
     "dev": "tsx watch src/main.ts",
     "build": "tsc && tsc-alias --resolve-full-paths",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
     "start": "node dist/main.js"
   },
   "dependencies": {

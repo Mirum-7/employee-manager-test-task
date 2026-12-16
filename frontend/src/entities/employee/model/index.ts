@@ -1,1 +1,1 @@
-export type { Employee, EmployeeFilters } from "./types";
+export type { CreateEmployeeInput, Employee, EmployeeFilters } from "./types";

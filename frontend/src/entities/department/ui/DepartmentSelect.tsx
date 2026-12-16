@@ -1,14 +1,14 @@
-import type { FC } from "react";
+import type { ComponentProps, FC } from "react";
 import { Button, Select } from "@/shared/ui";
 import { useDepartmentsQuery } from "../api";
 
-interface DepartmentSelectProps {
+interface DepartmentSelectProps extends Omit<ComponentProps<typeof Select>, "value" | "onChange" | "children" | "defaultValue" | "multiple"> {
   value: number | undefined;
   onChange: (value: number | undefined) => void;
   emptyLabel: string;
 }
 
-export const DepartmentSelect: FC<DepartmentSelectProps> = ({ value, onChange, emptyLabel }) => {
+export const DepartmentSelect: FC<DepartmentSelectProps> = ({ value, onChange, emptyLabel, disabled, ...rest }) => {
   const { data: departments, isError, isPending, refetch } = useDepartmentsQuery();
 
   if (isError) {
@@ -25,7 +25,8 @@ export const DepartmentSelect: FC<DepartmentSelectProps> = ({ value, onChange, e
   return (
     <Select
       aria-label="Отдел"
-      disabled={!departments?.length}
+      {...rest}
+      disabled={disabled || !departments?.length}
       value={value ?? ""}
       onChange={(event) => onChange(event.target.value ? Number(event.target.value) : undefined)}
     >

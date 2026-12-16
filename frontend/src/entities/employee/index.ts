@@ -1,2 +1,2 @@
-export { useEmployeesQuery } from "./api";
-export type { Employee, EmployeeFilters } from "./model";
+export { useCreateEmployeeMutation, useEmployeesQuery } from "./api";
+export type { CreateEmployeeInput, Employee, EmployeeFilters } from "./model";

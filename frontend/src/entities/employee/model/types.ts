@@ -14,3 +14,7 @@ export interface EmployeeFilters {
   search?: string;
   departmentId?: number;
 }
+
+export type CreateEmployeeInput = Pick<Employee, "lastName" | "firstName" | "patronymic" | "position"> & {
+  departmentId: number;
+};
